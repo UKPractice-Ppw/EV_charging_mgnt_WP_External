@@ -1,0 +1,47 @@
+﻿@model IEnumerable<WP_Ext_015.Models.Station>
+
+@{
+    ViewBag.Title = "Charging Stations";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<h2>Charging Stations</h2>
+
+@using (Html.BeginForm("Index", "Station", FormMethod.Get, new { @class = "form-inline", style = "margin-bottom: 20px;" }))
+{
+    <div class="form-group" style="margin-right: 10px;">
+        <label for="cat_id">Category:</label>
+        @Html.DropDownList("cat_id", new SelectList((IEnumerable<SelectListItem>)ViewBag.CatList, "Value", "Text", ViewBag.SelectedCatId), "-- All Categories --", new { @class = "form-control" })
+    </div>
+
+    <div class="form-group" style="margin-right: 10px;">
+        <label for="station_name">Station Name:</label>
+        @Html.TextBox("station_name", (string)ViewBag.SearchName, new { @class = "form-control", placeholder = "Search station..." })
+    </div>
+
+    <button type="submit" class="btn btn-default">Search</button>
+    @Html.ActionLink("Reset", "Index", "Station", null, new { @class = "btn btn-default" })
+}
+<p><strong>Total Records Found: @ViewBag.TotalRecords</strong></p>
+<table class="table">
+    <tr>
+        <th>@Html.DisplayNameFor(model => model.station_id)</th>
+        <th>@Html.DisplayNameFor(model => model.station_name)</th>
+        <th>@Html.DisplayNameFor(model => model.cat_type)</th>
+        <th>@Html.DisplayNameFor(model => model.rate_per_unit)</th>
+        <th>Action</th>
+    </tr>
+
+    @foreach (var item in Model)
+    {
+        <tr>
+            <td>@Html.DisplayFor(modelItem => item.station_id)</td>
+            <td>@Html.DisplayFor(modelItem => item.station_name)</td>
+            <td>@Html.DisplayFor(modelItem => item.cat_type)</td>
+            <td>@Html.DisplayFor(modelItem => item.rate_per_unit)</td>
+            <td>
+                @Html.ActionLink("Edit", "Edit", new { id = item.station_id })
+            </td>
+        </tr>
+    }
+</table>
